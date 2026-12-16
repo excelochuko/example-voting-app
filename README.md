@@ -72,6 +72,22 @@ Cluster: `voting-capstone`
 Region: `eu-north-1`
 Namespace: `voting-app`
 
+### Verified CI/CD Deployment
+
+GitHub Actions successfully built, scanned, and published all three application images to GitHub Container Registry (GHCR).
+
+The images were tagged with the verified commit SHA:
+
+`cd85e1c42e1f7aca5fbcbd6cfe5e0df170ccc60c`
+
+Published images:
+
+- `ghcr.io/excelochuko/example-voting-app-vote`
+- `ghcr.io/excelochuko/example-voting-app-result`
+- `ghcr.io/excelochuko/example-voting-app-worker`
+
+The corresponding workflow run completed successfully, and the application was deployed to Amazon EKS.
+
 ### Verify the deployment
 
 Run `kubectl get nodes` and `kubectl get pods,services -n voting-app` to check cluster health. Run `helm history voting-app -n voting-app` to inspect releases.
