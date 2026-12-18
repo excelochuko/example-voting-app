@@ -73,9 +73,7 @@ jobs:
     needs: build-and-scan
     runs-on: ubuntu-latest
 
-    if: >-
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/capstone/security-hardening'
+        if: false
 
     permissions:
       contents: read
@@ -119,7 +117,7 @@ jobs:
   deploy:
     name: Deploy voting app to EKS
     needs: publish
-    if: github.event_name == 'push' && github.ref == 'refs/heads/capstone/security-hardening'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
