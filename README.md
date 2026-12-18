@@ -64,38 +64,64 @@ This isn't an example of a properly architected perfectly designed distributed a
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
 
-## AWS EKS Capstone
 
-Deployed to Amazon EKS using Terraform and Helm. GitHub Actions builds and scans images with Trivy, publishes them to GHCR, and deploys through AWS OIDC.
+## AWS EKS Capstone – DevOps CI/CD Pipeline
 
-Cluster: `voting-capstone`
-Region: `eu-north-1`
-Namespace: `voting-app`
+This project demonstrates the automation and security hardening of a distributed voting application using Docker, Kubernetes, Terraform, Helm, AWS EKS, GitHub Actions, Trivy, and GitHub Container Registry (GHCR).
 
-### Verified CI/CD Deployment
+### CI/CD Pipeline
 
-GitHub Actions successfully built, scanned, and published all three application images to GitHub Container Registry (GHCR).
+GitHub Actions automates the following stages:
 
-The images were tagged with the verified commit SHA:
+1. **Build:** Builds Docker images for the Vote, Result, and Worker services.
+2. **Security Scanning:** Uses Trivy to scan container images for HIGH and CRITICAL vulnerabilities.
+3. **Publish:** Publishes application images to GitHub Container Registry (GHCR).
+4. **Deployment:** Configured for Amazon EKS using AWS OIDC authentication.
 
-`cd85e1c42e1f7aca5fbcbd6cfe5e0df170ccc60c`
-
-Published images:
+### Published Container Images
 
 - `ghcr.io/excelochuko/example-voting-app-vote`
 - `ghcr.io/excelochuko/example-voting-app-result`
 - `ghcr.io/excelochuko/example-voting-app-worker`
 
-The corresponding workflow run completed successfully, and the application was deployed to Amazon EKS.
+Images are tagged using Git commit SHAs.
 
-### Verify the deployment
+### Security Improvements
 
-Run `kubectl get nodes` and `kubectl get pods,services -n voting-app` to check cluster health. Run `helm history voting-app -n voting-app` to inspect releases.
+- Configured Docker Hub authentication for image pulls.
+- Updated vulnerable Result service dependencies using npm overrides.
+- Verified the updated Result Docker image with Trivy.
+- Configured CI/CD security scanning to detect HIGH and CRITICAL vulnerabilities.
+- Used GitHub Actions secrets to protect credentials.
 
-### Local access
+### AWS EKS Configuration
 
-Run `kubectl port-forward -n voting-app service/vote 8080:8080` to open the voting page at `http://localhost:8080`. In a second terminal, run `kubectl port-forward -n voting-app service/result 8081:8081` to open the results at `http://localhost:8081`. Keep both commands running while testing.
+- AWS Region: `eu-north-1`
+- EKS Cluster: `voting-capstone`
+- Kubernetes Namespace: `voting-app`
+- Authentication: GitHub Actions OIDC
 
-### Rollback demonstration
+The application was previously deployed to Amazon EKS, and a Helm rollback demonstration was completed successfully.
 
-A test upgrade with an invalid voting image tag failed as expected. Helm rollback restored revision 2, and all five application pods returned to Ready. See `helm history voting-app -n voting-app` for the release history.
+**Current infrastructure status:** AWS infrastructure has been temporarily destroyed to avoid ongoing costs. The EKS deployment job is disabled, while image building, security scanning, and GHCR publishing remain enabled.
+
+### Latest CI/CD Verification
+
+- Branch: `capstone/security-hardening`
+- Latest commit: `c8f40b0`
+- GitHub Actions status: Successful
+- Workflow duration: 2 minutes, 7 seconds
+
+### Run Locally
+
+Start the application with:
+
+```bash
+docker compose up
+```
+
+Voting application: `http://localhost:8080`
+
+Results application: `http://localhost:8081`
+
+
