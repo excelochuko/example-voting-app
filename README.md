@@ -125,3 +125,9 @@ Voting application: `http://localhost:8080`
 Results application: `http://localhost:8081`
 
 
+
+## Application Evidence
+
+The following screenshot demonstrates the voting application's results interface running successfully and displaying a recorded vote.
+
+![Voting application results](screenshots/voting-results.webp)
